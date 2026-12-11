@@ -1,0 +1,40 @@
+cubic: degree 3, gcd(N, D) = 1
+  [1:0] -> (F, G) = (0, -176)
+  [0:1] -> (F, G) = (12, 12)
+  [1:1] -> (F, G) = (-115, -230)
+  [1:2] -> (F, G) = (-216, -144)
+  [3:2] -> (F, G) = (-2016, -6048)
+  [1:3] -> (F, G) = (-231, 154)
+  [-3:2] -> (F, G) = (-1320, 2640)
+  [-1:2] -> (F, G) = (16, -64)
+  [-1:4] -> (F, G) = (840, 0)
+cubic: cycle of exact length 9: oo -> 0 -> 1 -> 1/2 -> 3/2 -> 1/3 -> -3/2 -> -1/2 -> -1/4 -> oo
+cubic: no totally ramified fixed point: finite True, after z -> 1/z True
+cubic: PASS
+quartic: degree 4, gcd(N, D) = 1
+  [0:1] -> (F, G) = (12, 0)
+  [1:0] -> (F, G) = (-135, -135)
+  [1:1] -> (F, G) = (32, 48)
+  [2:3] -> (F, G) = (594, -198)
+  [-3:1] -> (F, G) = (-19008, -31680)
+  [3:5] -> (F, G) = (2520, -2520)
+  [-1:1] -> (F, G) = (-456, -1368)
+  [1:3] -> (F, G) = (72, 360)
+  [1:5] -> (F, G) = (2880, 5760)
+  [1:2] -> (F, G) = (15, -45)
+  [-1:3] -> (F, G) = (0, -10080)
+quartic: cycle of exact length 11: 0 -> oo -> 1 -> 2/3 -> -3 -> 3/5 -> -1 -> 1/3 -> 1/5 -> 1/2 -> -1/3 -> 0
+quartic: no totally ramified fixed point: finite True, after z -> 1/z True
+quartic: PASS
+controls: z^2-1 and z^2/(2z-1) are detected as conjugate to polynomials
+cubic mod 13: N = 6z^2 + 10z^1 + 12z^0 | D = 6z^3 + 4z^2 + 8z^1 + 12z^0
+cubic mod 13: remainder of D on division by N = 6z^1 + 11z^0 ; N(9) = 3
+cubic: H = 176z^4 + 100z^3 + -132z^2 + -41z^1 + 12z^0 | L1 = 528z^3 + 200z^2 + -230z^1 + -29z^0 | L2 = 1056z^2 + 200z^1 + -196z^0
+cubic mod 5: L2 = z^2 - 1, L1(1) = 4, H(-1) = 2
+quartic mod 17: N = 1z^4 + 1z^3 + 13z^2 + 5z^1 + 12z^0 | D = 1z^4 + 1z^3 + 2z^2 + 10z^1
+quartic mod 17: monic remainders for (N, D): 1z^2 + 15z^1 + 15z^0 ; 1z^1 + 10z^0 ; 1z^0
+quartic: F = N - zD = 135z^5 + -714z^4 + 798z^3 + -218z^2 + -29z^1 + 12z^0
+quartic: W = N'D - ND' = -41310z^6 + 117720z^5 + -155784z^4 + 110496z^3 + -47550z^2 + 12600z^1 + -1548z^0
+quartic mod 17: monic F = 1z^5 + 1z^3 + 14z^2 + 12z^1 + 5z^0 | monic W = 1z^5 + 6z^4 + 11z^3 + 7z^2 + 13z^1 + 7z^0
+quartic mod 17: monic remainders for (W, F): 1z^4 + 13z^3 + 13z^2 + 3z^1 + 6z^0 ; 1z^3 + 11z^2 + 7z^1 + 8z^0 ; 1z^2 + 15z^1 + 7z^0 ; 1z^1 + 4z^0 ; 1z^0
+certificates: PASS

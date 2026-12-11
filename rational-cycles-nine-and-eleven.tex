@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\PP}{\mathbb P^1}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+
+\title{Rational cycles of length nine and eleven for non-polynomial cubic and quartic maps}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a rational map of degree three over the rational numbers with a rational periodic point of exact period
+nine, and a rational map of degree four over the rational numbers with a rational periodic point of exact period
+eleven. Neither map is conjugate to a polynomial over the algebraic closure. The longest rational cycles recorded in
+Hutz's database of extreme examples for non-polynomial maps of degrees three and four have lengths eight and ten. Both
+new lengths equal 2d+3, where d is the degree. Hutz observed that no rational map of degree d at least two was known
+with a rational periodic point of larger exact period. In degree two the length seven is attained by an example of
+Benedetto, Chen, Hyde, Kovacheva and White. The proofs reduce coprimality and the absence of a totally ramified fixed
+point to computations modulo 13, 5 and 17.
+\end{abstract}
+
+\section{Introduction}
+
+Let $f\colon\PP\to\PP$ be a rational map of degree $d\ge2$ defined over $\QQ$. A point $P\in\PP(\QQ)$ is periodic of
+exact period $n$ if $f^n(P)=P$ and $f^m(P)\ne P$ for $0<m<n$; its orbit is then a rational cycle of length $n$. The
+uniform boundedness conjecture of Morton and Silverman \cite{MS} implies that $n$ is bounded in terms of $d$ alone.
+No such bound is known for any $d\ge2$, so examples are the main evidence on how long rational cycles can be.
+
+Hutz's database Dynabase records, for each degree, the longest rational cycle among the maps it contains, separately
+for polynomials and for maps that are not conjugate to a polynomial by a fractional linear transformation over $\Qbar$
+\cite[Table~4]{Dynabase}. We call the latter non-polynomial. For non-polynomial maps of degrees two, three and four the
+recorded lengths are seven, eight and ten. The cycle of length seven is due to Benedetto, Chen, Hyde, Kovacheva and
+White \cite{BCHKW}; those of lengths eight and ten were produced by Hutz's genetic algorithm \cite[Section~3.3 and
+Appendix~4.4, 4.6]{GA}. For non-polynomial maps of degrees three and four the database marks the problem as open
+\cite[Table~8]{Dynabase}. In the same survey of examples Hutz observed that no rational map of degree $d\ge2$ was known
+to have a rational periodic point of exact period larger than $2d+3$ \cite[Section~3.3]{GA}; in degree two the cycle of
+\cite{BCHKW} has exactly this length.
+
+\begin{theorem}\label{thm:main}
+\leavevmode
+\begin{enumerate}
+\item The map
+\[
+f_3(z)=\frac{-98z^2-29z+12}{-176z^3-100z^2+34z+12}
+\]
+has degree three, is not conjugate to a polynomial over $\Qbar$, and has the rational cycle of exact length nine
+\[
+\infty\to0\to1\to\tfrac12\to\tfrac32\to\tfrac13\to-\tfrac32\to-\tfrac12\to-\tfrac14\to\infty .
+\]
+\item The map
+\[
+f_4(z)=\frac{-135z^4+273z^3-89z^2-29z+12}{-135z^4+579z^3-525z^2+129z}
+\]
+has degree four, is not conjugate to a polynomial over $\Qbar$, and has the rational cycle of exact length eleven
+\[
+0\to\infty\to1\to\tfrac23\to-3\to\tfrac35\to-1\to\tfrac13\to\tfrac15\to\tfrac12\to-\tfrac13\to0 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The records for non-polynomial maps of degrees three and four therefore rise from eight and ten to nine and eleven.
+Both lengths equal $2d+3$, so they reach the length of Hutz's observation in degrees three and four without going
+past it.
+
+The maps were found by exact searches organised around interpolation. A map of degree $d$ is determined by its values
+at $2d+1$ points (Lemma~\ref{lem:interp}). Hutz represents maps through their orbits for the same reason
+\cite[Section~2.1]{GA}, and Benedetto and his coauthors parametrised quadratic maps by orbits beginning
+$\infty\to1\to0$ \cite{BCHKW}, as described in \cite[Section~1.2]{GA}. A cycle of length $n$ imposes the $n$ conditions
+$f(P_i)=P_{i+1}$ on the map, and by Lemma~\ref{lem:interp} the first $2d+1$ of them determine it; a cycle of length
+$2d+3$ thus asks for two coincidences beyond those that fix the map. After a fractional linear change of coordinates
+over $\QQ$, three consecutive points of the cycle can be taken to be $\infty,0,1$ or $0,\infty,1$. The searches ran
+over the remaining points of small height, interpolated $f$ from the first $2d+2$ points of the orbit, and iterated
+it exactly to see whether the orbit closed. The proofs below do not depend on the searches.
+
+Section~\ref{sec:prelim} collects three elementary lemmas, Sections~\ref{sec:cubic} and~\ref{sec:quartic} prove the two
+parts of Theorem~\ref{thm:main}, and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We write a map of degree $d$ as $f=[F:G]$ with $F,G\in\ZZ[X,Y]$ homogeneous of degree $d$ and without a common zero in
+$\PP(\Qbar)$, and put $N(z)=F(z,1)$ and $D(z)=G(z,1)$, so that $f(z)=N(z)/D(z)$.
+
+\begin{lemma}\label{lem:red}
+Let $A_1,\dots,A_r\in\ZZ[z]$ and let $p$ be a prime that does not divide the leading coefficient of $A_1$. If the
+reductions of $A_1,\dots,A_r$ modulo $p$ have no common root in $\overline{\FF}_p$, then $A_1,\dots,A_r$ have no
+common root in $\Qbar$.
+\end{lemma}
+
+\begin{proof}
+Let $t\in\Qbar$ be a common root, $K=\QQ(t)$, and $\mathfrak p$ a prime of $K$ above $p$. Since $t$ is a root of $A_1$,
+whose leading coefficient is a unit at $\mathfrak p$, the element $t$ is integral at $\mathfrak p$. Reducing the
+identities $A_i(t)=0$ modulo $\mathfrak p$ gives a common root of the reductions in the residue field.
+\end{proof}
+
+\begin{lemma}\label{lem:poly}
+A map $f$ of degree $d\ge2$ is conjugate over $\Qbar$ to a polynomial if and only if it has a fixed point $P$ with
+$f^{-1}(P)=\{P\}$, that is, a fixed point of local degree $d$.
+\end{lemma}
+
+\begin{proof}
+A polynomial of degree $d$ has $f^{-1}(\infty)=\{\infty\}$, and conjugation carries fixed points of local degree $d$ to
+fixed points of local degree $d$. Conversely, after conjugating $P$ to $\infty$, the form $G$ vanishes only at
+$[1:0]$, so $G=cY^d$ with $c\ne0$ and $f(z)=N(z)/c$ is a polynomial.
+\end{proof}
+
+At a fixed point $t\in\Qbar$ with $D(t)\ne0$, the local degree of $f$ is the order of vanishing of $N(z)-tD(z)$ at
+$z=t$. A fixed point of local degree $d\ge2$ is in particular critical, so it is a common zero of
+\[
+N(z)-zD(z)\qquad\text{and}\qquad W(z)=N'(z)D(z)-N(z)D'(z).
+\]
+
+\begin{lemma}\label{lem:interp}
+Two maps of degree $d$ that agree at $2d+1$ distinct points of $\PP(\Qbar)$ are equal.
+\end{lemma}
+
+\begin{proof}
+Let $f_1=[F_1:G_1]$ and $f_2=[F_2:G_2]$. The form $F_1G_2-F_2G_1$ has degree $2d$ and vanishes at the $2d+1$ points, so
+it is zero. Since $F_1$ and $G_1$ are coprime, $F_1$ divides $F_2$; as the degrees agree, $F_2=cF_1$ and then
+$G_2=cG_1$.
+\end{proof}
+
+\section{The cubic}\label{sec:cubic}
+
+Here $N(z)=-98z^2-29z+12$ and $D(z)=-176z^3-100z^2+34z+12$, so
+\[
+F(X,Y)=-98X^2Y-29XY^2+12Y^3,\qquad G(X,Y)=-176X^3-100X^2Y+34XY^2+12Y^3 .
+\]
+
+\emph{Degree.} Modulo $13$ the polynomials reduce to $6z^2+10z+12$ and $6z^3+4z^2+8z+12$. The remainder of the second
+on division by the first is $6z+11$, whose root in $\FF_{13}$ is $9$, and the first takes the value $3$ at $9$. So the
+reductions have no common root, and Lemma~\ref{lem:red} with $A_1=D$, whose leading coefficient $-176$ is prime to
+$13$, shows that $N$ and $D$ have no common root in $\Qbar$. At infinity $G(1,0)=-176\ne0$. Hence $F$ and $G$ have no
+common zero in $\PP(\Qbar)$ and $f_3$ has degree three.
+
+\emph{The cycle.} The values of $(F,G)$ at the nine points are
+\[
+\begin{array}{c|c@{\qquad}c|c@{\qquad}c|c}
+[X:Y] & (F,G) & [X:Y] & (F,G) & [X:Y] & (F,G)\\ \hline
+{}[1:0] & (0,-176) & [1:2] & (-216,-144) & [-3:2] & (-1320,2640)\\
+{}[0:1] & (12,12) & [3:2] & (-2016,-6048) & [-1:2] & (16,-64)\\
+{}[1:1] & (-115,-230) & [1:3] & (-231,154) & [-1:4] & (840,0)
+\end{array}
+\]
+read down each column and then to the next. Each value is the next point of the cycle in Theorem~\ref{thm:main}, and
+the last returns to $\infty$. The nine points are distinct, so the exact period is nine.
+
+\emph{No polynomial conjugate.} The point $\infty$ maps to $0$ and is not fixed. A finite fixed point $t$ satisfies
+$D(t)\ne0$, since $N$ and $D$ have no common root. If its local degree is three, then $N(z)-tD(z)$ vanishes to order
+three at $z=t$, so $t$ is a common root of
+\[
+\begin{aligned}
+H(z)&=N(z)-zD(z)=176z^4+100z^3-132z^2-41z+12,\\
+L_1(z)&=N'(z)-zD'(z)=528z^3+200z^2-230z-29,\\
+L_2(z)&=N''(z)-zD''(z)=1056z^2+200z-196.
+\end{aligned}
+\]
+Modulo $5$, $L_2$ reduces to $(z-1)(z+1)$, while $L_1(1)=469\equiv4$ and $H(-1)=-3\equiv2$. So the reductions have no
+common root, and Lemma~\ref{lem:red} with $A_1=L_2$, whose leading coefficient $1056$ is prime to $5$, excludes $t$.
+By Lemma~\ref{lem:poly}, $f_3$ is not conjugate to a polynomial.
+
+\section{The quartic}\label{sec:quartic}
+
+Here $N(z)=-135z^4+273z^3-89z^2-29z+12$ and $D(z)=-135z^4+579z^3-525z^2+129z$.
+
+\emph{Degree.} Modulo $17$ the leading coefficient $-135$ is $1$, and the reductions are
+\[
+z^4+z^3+13z^2+5z+12\qquad\text{and}\qquad z^4+z^3+2z^2+10z .
+\]
+The Euclidean algorithm on this pair gives the monic remainders $z^2+15z+15$, $z+10$ and $1$, so the reductions have
+no common root. By Lemma~\ref{lem:red}, $N$ and $D$ have no common root in $\Qbar$. At infinity $F(1,0)=G(1,0)=-135$.
+Hence $f_4$ has degree four.
+
+\emph{The cycle.} The values of $(F,G)$ at the eleven points are
+\[
+\begin{array}{c|c@{\qquad}c|c@{\qquad}c|c}
+[X:Y] & (F,G) & [X:Y] & (F,G) & [X:Y] & (F,G)\\ \hline
+{}[0:1] & (12,0) & [-3:1] & (-19008,-31680) & [1:5] & (2880,5760)\\
+{}[1:0] & (-135,-135) & [3:5] & (2520,-2520) & [1:2] & (15,-45)\\
+{}[1:1] & (32,48) & [-1:1] & (-456,-1368) & [-1:3] & (0,-10080)\\
+{}[2:3] & (594,-198) & [1:3] & (72,360) & &
+\end{array}
+\]
+read down each column and then to the next. Each value is the next point of the cycle in Theorem~\ref{thm:main}, and
+the last returns to $0$. The eleven points are distinct, so the exact period is eleven.
+
+\emph{No polynomial conjugate.} The point $\infty$ maps to $1$ and is not fixed. A finite fixed point of local degree
+four is a common root of
+\[
+\begin{aligned}
+N(z)-zD(z)&=135z^5-714z^4+798z^3-218z^2-29z+12,\\
+W(z)&=-41310z^6+117720z^5-155784z^4+110496z^3-47550z^2+12600z-1548 .
+\end{aligned}
+\]
+Modulo $17$ the coefficient $-41310$ vanishes, and the monic forms of the two reductions are
+\[
+z^5+z^3+14z^2+12z+5\qquad\text{and}\qquad z^5+6z^4+11z^3+7z^2+13z+7 .
+\]
+The Euclidean algorithm on $(W,\,N-zD)$ modulo $17$ gives the monic remainders
+\[
+z^4+13z^3+13z^2+3z+6,\quad z^3+11z^2+7z+8,\quad z^2+15z+7,\quad z+4,\quad 1,
+\]
+so the reductions have no common root. The leading coefficient $135$ of $N-zD$ is prime to $17$, and
+Lemma~\ref{lem:red} shows that $f_4$ has no finite critical fixed point, in particular none of local degree four. By
+Lemma~\ref{lem:poly}, $f_4$ is not conjugate to a polynomial. This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{remark}
+The argument for $f_4$ shows more than is needed: no fixed point of $f_4$ is critical. For $f_3$ the computation
+modulo $5$ excludes only fixed points of local degree three.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Is there a non-polynomial map of degree $d\ge2$ over $\QQ$ with a rational periodic point of exact period
+$2d+4$? Such a cycle asks for three coincidences beyond the $2d+1$ conditions that fix the map, one more than the cycles
+of Theorem~\ref{thm:main}. The searches that produced $f_3$ and $f_4$ covered points of small height only, and the
+proofs give no information about longer cycles.
+
+\item Does every degree $d\ge5$ admit a non-polynomial map over $\QQ$ with a rational cycle of length $2d+3$? The
+database records only cycles of length two for non-polynomial maps of degrees five to seven \cite[Table~4]{Dynabase},
+so even length $2d+1$, which interpolation through $2d+1$ points of a cycle suggests, is not recorded there. The search
+space for the method used here grows with the $2d-1$ free points of the orbit, and nothing in the proofs extends to
+other degrees.
+
+\item How many conjugacy classes over $\QQ$ of non-polynomial cubics have a rational cycle of length nine, and of
+quartics a rational cycle of length eleven? Counting parameters, the $n-3$ coordinates of the free points of a cycle of
+length $n\ge2d+1$ against the $n-2d-1$ conditions beyond interpolation leave $2d-2$ dimensions for every such $n$.
+This is the dimension of the moduli space of maps of degree $d$. Whether the relevant varieties have many rational points is another
+matter. Theorem~\ref{thm:main} exhibits one class in each case.
+
+\item Long tails. The database records rational tails of length eight for non-polynomial cubics and nine for quartics
+\cite[Table~4]{Dynabase}, and Hutz observed no rational map of degree $d\ge2$ with a rational preperiodic point of
+minimal tail longer than $2d+2$ \cite[Section~3.4]{GA}. A preperiodic orbit with $m$ distinct points imposes $m$
+conditions, exactly as a cycle does, so the same interpolation searches apply. Do they produce longer tails? The maps
+of Theorem~\ref{thm:main} were selected for their cycles, and their tails were not examined.
+
+\item Is the exact period of a rational periodic point of a non-polynomial map of degree $d$ over $\QQ$ bounded by a
+function of $d$? This is implied by the conjecture of Morton and Silverman \cite{MS}. Theorem~\ref{thm:main} gives the
+lower bounds nine and eleven for $d=3$ and $d=4$ and says nothing about upper bounds.
+\end{enumerate}
+
+\section*{Code and data availability}
+The script \texttt{check\_cycles.py} uses Python~3 with the standard library and exact rational arithmetic. For both
+maps it checks the degree and the two cycles with the values tabulated above. It checks the absence of a totally
+ramified fixed point by exact polynomial greatest common divisors over $\QQ$, at the finite points and after
+$z\mapsto1/z$. It also recomputes every
+polynomial and every reduction modulo $13$, $5$ and $17$ used in Sections~\ref{sec:cubic} and~\ref{sec:quartic}, and
+runs two controls on maps conjugate to $z^2$. Its output is \texttt{CHECK.log}. Both are distributed with the source
+files at \url{https://github.com/yspennstate/rational-cycles-nine-and-eleven}. The work used Math
+Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{BCHKW}
+R.~L.~Benedetto, R.~Chen, T.~Hyde, Y.~Kovacheva and C.~White, Small dynamical heights for quadratic polynomials and
+rational functions, Exp. Math. 23 (2014), no.~4, 433--447, doi:10.1080/10586458.2014.938203.
+
+\bibitem{GA}
+B.~Hutz, A genetic algorithm for generating extreme examples in arithmetic dynamics, arXiv:2601.11482v2 (2026).
+
+\bibitem{Dynabase}
+B.~Hutz, Dynabase: a database of extreme examples in arithmetic dynamics, arXiv:2611.26727 (2026).
+
+\bibitem{MS}
+P.~Morton and J.~H.~Silverman, Rational periodic points of rational functions, Int. Math. Res. Not. 1994, no.~2,
+97--110.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which the question of exceeding the cycle records of \cite[Table~4]{Dynabase}
+was taken. Two OpenAI Codex sessions (model gpt-6.2-sol) wrote the exact interpolation searches that produced $f_3$
+and $f_4$, one for each map, and wrote proofs of the two parts of Theorem~\ref{thm:main}. Two further Codex sessions of
+the same model, each given only one statement and its proof, checked the proofs line by line. Claude Opus 5.5
+(Anthropic) checked both maps with the independent script \texttt{check\_cycles.py} and checked the records and the
+observation on $2d+3$ against \cite{Dynabase,GA}. It stated the steps common to the two proofs as
+Lemmas~\ref{lem:red}--\ref{lem:interp} and wrote the present text and the open problems; a second Claude Opus 5.5 session read the text independently. No proof assistant was used. The
+records, the observation on $2d+3$ and the cycles of lengths eight and ten are due to Hutz \cite{Dynabase,GA}, the
+cycle of length seven is due to Benedetto, Chen, Hyde, Kovacheva and White \cite{BCHKW}, and the conjecture is due to
+Morton and Silverman \cite{MS}. The new parts are the maps $f_3$ and $f_4$ and the proofs of their properties. The human
+author directed and authorized the final release of this paper, stands behind every mathematical claim, citation and
+any remaining error, and assumes full and sole scholarly responsibility.
+
+\end{document}
