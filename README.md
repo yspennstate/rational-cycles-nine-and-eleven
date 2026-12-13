@@ -1,10 +1,10 @@
 # Rational cycles of length nine and eleven for non-polynomial cubic and quartic maps
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25095316.svg)](https://doi.org/10.5281/zenodo.25095316)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25167894.svg)](https://doi.org/10.5281/zenodo.25167894)
 
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.25095316
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25167894
 
 ## Abstract
 
